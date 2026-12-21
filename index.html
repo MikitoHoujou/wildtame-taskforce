@@ -72,26 +72,73 @@
 
   .field{position:relative;z-index:4;padding:8px var(--page-margin) 0}
 
-  /* ---------- 01 the wall ---------- */
-  .wall{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-items:start}
-  .note{position:relative;border:var(--stroke-hair) solid var(--wt-grey);padding:20px 20px 18px;background:var(--surface)}
-  .note:nth-child(3n+1){transform:rotate(-.5deg)}
-  .note:nth-child(3n){transform:rotate(.6deg)}
-  .note .grp{display:block;margin-bottom:10px}
-  .note .head{font-size:24px;line-height:1.15;font-weight:500;letter-spacing:-.01em;color:var(--wt-grey);margin:0 0 12px}
-  .note ul{margin:0;padding:0 0 0 18px}
-  .note li{margin:4px 0}
-  .note ol{margin:0;padding:0 0 0 20px}
-  .note p + p, .note p + ul, .note ul + p{margin-top:10px}
-  .note .who{display:block;margin-top:14px;padding-top:10px;border-top:var(--stroke-hair) solid var(--light-grey)}
-  .stickies{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
-  .sticky{border:var(--stroke-hair) dashed var(--wt-grey);padding:6px 9px;font-size:15px;line-height:1.3;color:var(--wt-grey);font-weight:400;max-width:100%}
-  .sticky small{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted);font-weight:400;margin-top:2px}
-  .unsure{color:var(--ink-muted)}
-  .note.vision{border:var(--stroke-frame) solid var(--wt-grey);outline:var(--stroke-hair) solid var(--wt-grey);outline-offset:-8px;padding:28px 26px;text-align:center;transform:none}
-  .note.vision .text{font-size:22px;line-height:1.35;font-weight:400;color:var(--wt-grey);margin-top:10px;text-wrap:balance}
-  .note.vision .side{display:block;margin-top:12px}
+  /* ---------- 01 the wall: coloured like the real board in the photos ---------- */
+  .board{
+    --postit:#FF4FA3;          /* hot pink pads */
+    --sticky:#FFC4D2;          /* pale pink small notes */
+    --paper:#FDFDFB;
+    --tape-blue:rgba(116,190,232,.85);
+    --tape-brown:#8A5A3B;
+    background:#F6F6F4;border:12px solid #2A2828;padding:44px 34px 40px;
+  }
+  .wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 30px;align-items:start}
+  .paper{position:relative;min-width:0;overflow-wrap:break-word;background:var(--paper);padding:26px 20px 20px;box-shadow:0 1px 2px rgba(0,0,0,.14),0 6px 14px -10px rgba(0,0,0,.35);
+         font-weight:400;font-size:16px;line-height:1.45}
+  .paper.tilt-l{transform:rotate(-1.2deg)} .paper.tilt-r{transform:rotate(1deg)} .paper.tilt-s{transform:rotate(-.4deg)}
+  /* pins and tape */
+  .pin{position:absolute;top:10px;left:46%;width:13px;height:13px;border-radius:50%;box-shadow:0 1px 2px rgba(0,0,0,.35);z-index:3}
+  .pin.blue{background:#2F78DE} .pin.black{background:#1E1E1E} .pin.yellow{background:#F4C514} .pin.white{background:#F1F1F1}
+  .tape{position:absolute;top:-9px;left:50%;width:46px;height:18px;margin-left:-23px;background:var(--tape-blue);transform:rotate(-8deg);z-index:3}
+  .tape.x:after{content:"";position:absolute;inset:0;background:var(--tape-blue);transform:rotate(70deg)}
+  .tape.brown{background:var(--tape-brown);width:22px;left:auto;right:16px;margin:0;transform:rotate(12deg)}
+  /* the big pink post-it with the idea's title */
+  .pad{position:relative;background:var(--postit);padding:22px 18px;min-height:104px;margin:0 6px 16px;display:flex;flex-direction:column;justify-content:center}
+  .pad .title{font-size:clamp(19px,2.1vw,24px);line-height:1.12;font-weight:500;letter-spacing:-.01em;margin:0;overflow-wrap:normal;word-break:normal;hyphens:none}
+  .pad .sub{font-size:14px;margin-top:8px;font-weight:500}
+  .grp{display:block;font-size:15px;font-weight:500;margin:-6px 0 8px}
+  /* small pale-pink notes stuck on top */
+  .stickies{display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 14px}
+  .stickies.on-pad{position:absolute;right:-14px;top:-16px;margin:0}
+  .pad.has-blank{padding-right:34px}
+  .pad.has-blank-l{padding-left:34px}
+  .stickies.top{flex-direction:column;flex-wrap:nowrap;align-items:flex-end;position:relative;z-index:2;margin:-12px -12px -16px 28%}
+  .stickies .sticky{flex:0 0 auto;width:max-content;max-width:13em}
+  .sticky{background:var(--sticky);padding:8px 10px;font-size:14px;line-height:1.3;font-weight:400;color:#3B2B30;box-shadow:0 1px 2px rgba(0,0,0,.12);max-width:100%}
+  .sticky:nth-child(odd){transform:rotate(2deg)} .sticky:nth-child(even){transform:rotate(-2deg)}
+  .sticky small{display:block;font-size:12px;opacity:.8;margin-top:2px}
+  .sticky.blank{width:46px;height:46px;padding:0}
+  .paper ul{margin:0;padding:0 0 0 18px} .paper li{margin:3px 0} .paper ol{margin:0;padding:0 0 0 22px}
+  .paper p + p, .paper p + ul, .paper ul + p{margin-top:10px}
+  .who{display:block;margin-top:14px;font-size:15px;font-weight:500}
+  .unsure{opacity:.6}
+  /* each group's marker colours, as on the board */
+  .g5 .title,.g5 .body,.g5 .who{color:#33308F}
+  .g3 .title,.g3 .body{color:#E4432C} .g3 .who{color:#2E9C46}
+  .g6 .title{color:#FFE2EE} .g6 .body{color:#3478D6;text-transform:uppercase;letter-spacing:.04em;font-size:15px} .g6 .grp-b,.g6 .who{color:#EE6A98}
+  .g6 .badge{color:#2E5BC4}
+  .g2 .grp{color:#E4432C} .g2 .title{color:#FFFFFF} .g2 .body{color:#F26A35} .g2 .who{color:#E23A3A}
+  .g8 .grp{color:#2E9C46} .g8 .title{color:#4A3940;text-transform:uppercase} .g8 .body{color:#2E9C46}
+  .g7 .title{color:#55714C;font-weight:300;font-size:clamp(24px,2.8vw,32px);letter-spacing:.06em;text-transform:uppercase} .g7 .body{color:#F2579A;text-transform:uppercase;letter-spacing:.06em;font-size:15px}
+  .g7 .grp-b{color:#93A68A;letter-spacing:.12em} .g7 .who{color:#2F9A55;text-transform:uppercase;letter-spacing:.08em;font-size:13px}
+  .g1 .title{color:#1E1E1E;font-weight:600} .g1 .blue{color:#2B54C2} .g1 .body{color:#1E1E1E} .g1 .who{color:#2E9C46;font-size:24px;font-weight:400;text-align:center}
+  .g4 .title{color:#1E1E1E;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(16px,1.8vw,20px)} .g4 .sub{color:#1E1E1E;text-transform:uppercase} .g4 .body{color:#1E1E1E;text-transform:uppercase;font-size:14px;letter-spacing:.03em}
+  .g4 .names{position:absolute;right:8px;bottom:-66px;text-transform:uppercase;font-size:12px;line-height:1.35;color:#1E1E1E}
+  .g4 .pad{margin-bottom:76px}
+  /* the vision sheet in the middle */
+  .paper.vision{text-align:left;padding:28px 58px 24px 24px}
+  .vision .lbl{display:block;text-align:center;font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#EE6B36;margin-bottom:12px}
+  .vision .text{font-size:25px;line-height:1.45;font-weight:500;color:#2B8B3C;margin:0}
+  .vision .side{position:absolute;right:10px;top:22px;writing-mode:vertical-rl;font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#2B8B3C}
   .read-note{margin-top:22px}
+
+  /* ---------- photos: where the wall comes from ---------- */
+  .photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .photos figure{margin:0}
+  .photos a{display:block;border:var(--stroke-hair) solid var(--wt-grey);padding:6px;background:var(--surface)}
+  .photos img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+  .photos figcaption{margin-top:8px}
+  .photos .lead-photo{grid-row:span 2}
+  .photos .lead-photo img{aspect-ratio:auto;height:100%;object-position:center top}
 
   /* ---------- 02 what we check ---------- */
   .checks{display:grid;grid-template-columns:repeat(2,1fr);gap:32px}
@@ -121,7 +168,7 @@
 
   @media (max-width:1180px){ .sheet{margin:32px 24px} }
   @media (max-width:980px){
-    .wall{grid-template-columns:repeat(2,1fr)}
+    .wall{grid-template-columns:repeat(2,minmax(0,1fr))}
     .questions{grid-template-columns:1fr}
   }
   @media (max-width:860px){
@@ -132,13 +179,21 @@
     .ground{margin:56px 32px 0}
     footer{padding:16px 32px 32px}
     .checks,.check.featured{grid-template-columns:1fr}
+    .board{padding:30px 18px 26px;border-width:8px}
+    .photos{grid-template-columns:repeat(2,1fr)}
     .rows .row{grid-template-columns:1fr;gap:4px}
   }
   @media (max-width:620px){
     .sheet{margin:12px 8px}
     h1{font-size:36px}
     .wall{grid-template-columns:1fr}
-    .note{transform:none!important}
+    .paper{transform:none!important}
+    .photos{grid-template-columns:1fr}
+    .photos .lead-photo{grid-row:auto}
+    .stickies.on-pad{position:static;flex-direction:row;max-width:none;margin-top:12px}
+    .pad.has-blank{padding-right:18px}
+    .stickies.top{margin:0 0 12px}
+    .pad.has-blank-l{padding-left:18px}
     .stamp-row{grid-template-columns:1fr;justify-items:start}
     .stamp{width:116px;height:116px}
     .permit{display:none}
@@ -147,7 +202,7 @@
     @page{size:A4;margin:8mm}
     body{background:#fff}
     .sheet{margin:0;max-width:none}
-    .note,.check,.question{break-inside:avoid}
+    .paper,.check,.question,.photos figure{break-inside:avoid}
     *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   }
 </style>
@@ -226,114 +281,154 @@
       <div class="sec-head">
         <div class="eyebrow">01 · The wall</div>
         <h2>Every post-it, as the teams wrote it</h2>
-        <p class="sec-sub">Laid out the way the board stood in the room, with our vision in the middle. Dashed boxes are the small sticky notes added on top.</p>
+        <p class="sec-sub">Laid out and coloured the way the board stood in the room, with our vision in the middle: hot-pink post-its on white paper, small pink notes stuck on top, and each group's own marker colours. <a href="#photos">See the photos it comes from</a>.</p>
       </div>
 
+      <div class="board">
       <div class="wall">
 
         <!-- row 1 -->
-        <article class="note">
-          <span class="label grp">Group 5</span>
-          <p class="head">Respect &amp; Understanding</p>
-          <div class="stickies"><span class="sticky">This idea is super open</span></div>
-          <p><b>Action:</b> We move at the same pace. Between eachother, and clients, getting the idea by listening, adding ideas together to create a collective, mutual understanding. No one left behind.</p>
-          <span class="label who">Luca, Ayato, Anna-mae</span>
+        <article class="paper g5 tilt-l">
+          <span class="pin blue"></span>
+          <div class="stickies top"><span class="sticky">This idea is super open</span></div>
+          <div class="pad">
+            <p class="title">Respect &amp;<br>Understanding</p>
+          </div>
+          <p class="body"><u>Action:</u> We move at the same pace. Between eachother, and clients, getting the idea by listening, adding ideas together to create a collective, mutual understanding. No one left behind.</p>
+          <span class="who">Group #5<br>Luca, Ayato, Anna-mae</span>
         </article>
 
-        <article class="note">
-          <span class="label grp">Group 3</span>
-          <p class="head">Caring</p>
-          <div class="stickies"><span class="sticky">Caring for the individual's needs</span><span class="sticky">Caring to do the work</span></div>
-          <ul>
+        <article class="paper g3 tilt-s">
+          <span class="pin black"></span>
+          <div class="stickies top"><span class="sticky">Caring for the individual's needs</span><span class="sticky">Caring to do the work</span></div>
+          <div class="pad">
+            <p class="title">Caring</p>
+          </div>
+          <ul class="body">
             <li>Care for the co-workers, freelancers, clients &amp; work quality.</li>
             <li>Care enough to help each other, to see, and know what's needed. Everyone's needs are different.</li>
           </ul>
-          <span class="label who">Finch, Momoko, Mario <span class="unsure">(?)</span>, Aiden</span>
+          <span class="who">Group 3 · Finch, Momoko, Mario <span class="unsure">(?)</span>, Aiden</span>
         </article>
 
-        <article class="note">
-          <span class="label grp">Group 6</span>
-          <p class="head">Growth</p>
-          <div class="stickies"><span class="sticky">Trial and error<small>— H</small></span><span class="sticky">Do your best.<small>— P</small></span><span class="sticky">Taskforce forever<small>Your badge</small></span></div>
-          <ul>
+        <article class="paper g6 tilt-r">
+          <span class="pin yellow"></span>
+          <div class="stickies"><span class="sticky">☺ Trial and error<small>— H —</small></span><span class="sticky">Do your best.<small>— P</small></span><span class="sticky badge">Taskforce forever<small>Your badge</small></span></div>
+          <div class="pad"><p class="title">Growth</p></div>
+          <ul class="body">
             <li>Seek opportunities</li>
             <li>Don't settle</li>
             <li>Find a way to be better than yesterday</li>
             <li>Push through fear</li>
           </ul>
-          <span class="label who">Joseph, Pascal, Hyewon, Mia</span>
+          <span class="who">Group #6 · Joseph, Pascal, Hyewon, Mia</span>
         </article>
 
         <!-- row 2 -->
-        <article class="note">
-          <span class="label grp">Group 2</span>
-          <p class="head">Communication with Care!</p>
-          <p>Listen first<br>Assume less<br>Speak honestly and Kindly!</p>
-          <span class="label who">Nanako, Kaito, An, Liz</span>
+        <article class="paper g2 tilt-s">
+          <span class="pin yellow"></span>
+          <span class="grp">Group 2</span>
+          <div class="pad has-blank">
+            <p class="title">Communication<br>with Care!</p>
+            <div class="stickies on-pad"><span class="sticky blank" aria-hidden="true"></span></div>
+          </div>
+          <p class="body">Listen first<br>Assume less<br>Speak honestly and Kindly!</p>
+          <span class="who">Nanako, Kaito, An, Liz</span>
         </article>
 
-        <article class="note vision">
-          <div class="eyebrow">Our vision</div>
-          <p class="text">To be the Best Place to work and the Place to go for the Best Work in the field of Creative Storytelling</p>
-          <span class="footer-label side">Grown together · Dec 2026</span>
+        <article class="paper vision">
+          <span class="tape"></span>
+          <span class="lbl">\ Our vision /</span>
+          <p class="text">To be the Best Place to work and the Place to go for the Best Work in the field</p>
+          <span class="side">of Creative Storytelling</span>
         </article>
 
-        <article class="note">
-          <span class="label grp">Group 8</span>
-          <p class="head">Stay Hungry</p>
+        <article class="paper g8 tilt-r">
+          <span class="pin black"></span><span class="tape brown"></span>
+          <span class="grp">Group 8</span>
+          <div class="pad">
+            <p class="title">Stay<br>Hungry</p>
+          </div>
           <div class="stickies">
             <span class="sticky">We keep on evolving</span>
             <span class="sticky">We can support our clients</span>
             <span class="sticky">We keep on learning <span class="unsure">(?)</span></span>
             <span class="sticky">We can support each other <span class="unsure">(?)</span></span>
           </div>
-          <p>We seek out new skills (or these that are working in our industry), try it ourselves, share what we learn. This way, our team grows faster (skill-wise), and our work stays ahead as a company = HAPPY CLIENTS!</p>
+          <p class="body">We seek out new skills (or these that are working in our industry), try it ourselves, share what we learn. This way, our team grows faster (skill-wise), and our work stays ahead as a company = HAPPY CLIENTS!</p>
         </article>
 
         <!-- row 3 -->
-        <article class="note">
-          <span class="label grp">Group 7</span>
-          <p class="head">Autonomy</p>
-          <ol>
+        <article class="paper g7 tilt-l">
+          <span class="tape x"></span>
+          <div class="pad has-blank">
+            <p class="title">Autonomy</p>
+            <div class="stickies on-pad"><span class="sticky blank" aria-hidden="true"></span></div>
+          </div>
+          <ol class="body">
             <li>Take responsibility</li>
             <li>Speak openly</li>
             <li>Trust each other</li>
             <li>Be ourselves</li>
           </ol>
-          <span class="label who">Alan, Marco, Atha, Jeremy</span>
+          <span class="who"><span class="grp-b">Group ※7 ♡ ✿</span><br>Alan, Marco, Atha, Jeremy</span>
         </article>
 
-        <article class="note">
-          <span class="label grp">Group 1</span>
-          <p class="head">Understanding each other</p>
-          <p><b>Handover Preperation (execution + Transition)</b><br>Once expectation are clear, think about the person picking up where you left off. Give them what you would want to recive if you were in their shoes.</p>
-          <p><b>Make sure the team is on the same page.</b></p>
-          <ul>
+        <article class="paper g1 tilt-r">
+          <span class="tape"></span>
+          <div class="pad has-blank-l">
+            <p class="title">Understanding<br>each other</p>
+            <div class="stickies on-pad" style="right:auto;left:-14px"><span class="sticky blank" aria-hidden="true"></span></div>
+          </div>
+          <p class="body"><span class="blue">Handover Preperation (execution + Transition)</span><br>Once expectation are clear, think about the person picking up where you left off. Give them what you would want to recive if you were in their shoes.</p>
+          <p class="blue">Make sure the team is on the same page.</p>
+          <ul class="blue">
             <li>Positive reinforcement ☆ &amp; keep trying.</li>
             <li>Ask befor make assumption.</li>
           </ul>
+          <span class="who">· Group 1 ·</span>
         </article>
 
-        <article class="note">
-          <span class="label grp">Group 4</span>
-          <p class="head">For employees</p>
-          <p>· Flexibility</p>
-          <div class="stickies" style="margin-top:12px">
-            <span class="sticky">What can allow greater flow state?</span>
-            <span class="sticky">Should flexibility also include support emotionally?</span>
+        <article class="paper g4 tilt-s">
+          <span class="tape"></span>
+          <div class="pad">
+            <p class="title">For employees</p>
+            <p class="sub">· Flexibility</p>
+            <span class="sticky names">Group #4<br>· Mira<br>· Hugo<br>· Jonathan<br>· (Ebony)</span>
           </div>
-          <ul>
+          <ul class="body">
             <li>Treasure needs + sensitivities <span class="unsure">(?)</span></li>
             <li>Life beyond work impacts work</li>
             <li>Flow state is important</li>
             <li>Passion doesn't clock in/out</li>
           </ul>
-          <span class="label who">Mira, Hugo, Jonathan, (Ebony)</span>
+          <div class="stickies" style="margin:14px 0 0">
+            <span class="sticky">What can allow greater flow state?</span>
+            <span class="sticky">Should flexibility also include support emotionally?</span>
+          </div>
         </article>
 
       </div>
+      </div>
 
       <p class="read-note label">Transcribed from photos of the board. Words marked (?) were hard to read. If we got your handwriting wrong, tell the Task Force and we'll fix it.</p>
+    </section>
+
+    <!-- PHOTOS -->
+    <section id="photos">
+      <div class="sec-head">
+        <div class="eyebrow">Where it's from</div>
+        <h2>The real wall, Culture Workshop, December 2026</h2>
+        <p class="sec-sub">The photos we took of the board on the night. Tap any photo to see it full size.</p>
+      </div>
+      <div class="photos">
+        <figure class="lead-photo"><a href="photos/wall-in-the-room.jpg"><img src="photos/wall-in-the-room.jpg" alt="The workshop board standing in the Wild Tame office, covered in pink post-its" loading="lazy"></a><figcaption class="label">The board in the room</figcaption></figure>
+        <figure><a href="photos/wall-full.jpg"><img src="photos/wall-full.jpg" alt="The whole board seen straight on" loading="lazy"></a><figcaption class="label">The whole board</figcaption></figure>
+        <figure><a href="photos/wall-top-left.jpg"><img src="photos/wall-top-left.jpg" alt="Close-up of groups 5, 3 and 2 and the vision" loading="lazy"></a><figcaption class="label">Groups 5, 3, 2 and our vision</figcaption></figure>
+        <figure><a href="photos/wall-top-right.jpg"><img src="photos/wall-top-right.jpg" alt="Close-up of groups 3, 6 and 8 and the vision" loading="lazy"></a><figcaption class="label">Groups 3, 6, 8 and our vision</figcaption></figure>
+        <figure><a href="photos/wall-autonomy.jpg"><img src="photos/wall-autonomy.jpg" alt="Close-up of group 7's Autonomy post-it and group 2" loading="lazy"></a><figcaption class="label">Groups 2 and 7</figcaption></figure>
+        <figure><a href="photos/wall-bottom-right.jpg"><img src="photos/wall-bottom-right.jpg" alt="Close-up of groups 8, 1 and 4" loading="lazy"></a><figcaption class="label">Groups 8, 1 and 4</figcaption></figure>
+      </div>
     </section>
 
     <!-- 02 WHAT WE CHECK -->
