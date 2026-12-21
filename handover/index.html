@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Handover — Wild Tame Task Force</title>
+<meta name="description" content="How a Wild Tame Task Force manager splits the work and makes sure every handover lands: PM to PM, PM to creative, creative to creative.">
+<style>
+  /* Rubik, bundled from the Wild Tame brand kit (SIL OFL, see ../fonts/OFL-LICENSE.txt) */
+  @font-face{font-family:"Rubik";font-weight:300;font-style:normal;font-display:swap;src:url(../fonts/rubik-latin-300-normal.woff2) format("woff2")}
+  @font-face{font-family:"Rubik";font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/rubik-latin-400-normal.woff2) format("woff2")}
+  @font-face{font-family:"Rubik";font-weight:500;font-style:normal;font-display:swap;src:url(../fonts/rubik-latin-500-normal.woff2) format("woff2")}
+  @font-face{font-family:"Rubik";font-weight:600;font-style:normal;font-display:swap;src:url(../fonts/rubik-latin-600-normal.woff2) format("woff2")}
+
+  :root{
+    /* tokens.json — Wild Tame brand guidelines */
+    --wt-orange:#F86A48;       /* big shapes only: brush, stamp, vine tips */
+    --wt-orange-text:#D84F31;  /* 12px medium eyebrows only */
+    --wt-grey:#332D2D;         /* titles, frames, rules, logo */
+    --ink-body:#4A4343;
+    --ink-muted:#5E5757;
+    --light-grey:#EDEDED;
+    --surface:#FFFFFF;
+    --backdrop:#E9E7E4;        /* screen only, behind the sheet */
+    --vine-dark:#2E7032;
+    --vine-base:#43A047;
+    --leaf-highlight:#6CC06F;
+    --grass-base:#317D35;
+    --stroke-frame:2px; --stroke-rule:1.5px; --stroke-hair:1px;
+    --page-margin:64px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--backdrop);color:var(--ink-body);overflow-x:hidden;
+    font:300 16px/1.5 "Rubik",system-ui,sans-serif;
+  }
+  b,strong{font-weight:500;color:var(--wt-grey)}
+  i{font-style:normal;font-weight:400;color:var(--wt-grey)}
+
+  /* ---------- type styles ---------- */
+  .eyebrow{font-size:12px;line-height:1.3;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--wt-orange-text)}
+  .label{font-size:12px;line-height:1.3;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted)}
+  .footer-label{font-size:12px;line-height:1.3;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--vine-dark)}
+  h1{font-size:44px;line-height:1.06;font-weight:500;letter-spacing:-.015em;color:var(--wt-grey);margin:12px 0 0;text-wrap:balance}
+  h2{font-size:28px;line-height:1.15;font-weight:500;letter-spacing:-.01em;color:var(--wt-grey);margin:8px 0 0;text-wrap:balance}
+  h3{font-size:18px;line-height:1.3;font-weight:500;color:var(--wt-grey);margin:0 0 6px}
+  p{margin:0}
+
+  /* ---------- the sheet: white paper, double grey frame ---------- */
+  .sheet{
+    position:relative;container-type:inline-size;
+    max-width:1080px;margin:48px auto;background:var(--surface);
+    border:var(--stroke-frame) solid var(--wt-grey);border-radius:0;
+  }
+  .sheet:before{ /* inner 1px frame, 8px inside the outer one */
+    content:"";position:absolute;inset:6px;border:var(--stroke-hair) solid var(--wt-grey);pointer-events:none;z-index:2}
+
+  /* vines: the A4 overlay, scaled so its frame lines up with the sheet frame; they climb in over the edge */
+  .vines{
+    position:absolute;left:-4.087%;top:0;margin-top:-4.087%;width:108.17%;height:auto;
+    pointer-events:none;z-index:3;
+    clip-path:inset(0 0 11.7% 0); /* stop above the overlay's own ground line: our animals stand at the bottom of the page */
+  }
+
+  /* ---------- header ---------- */
+  .top{position:relative;z-index:4;display:flex;justify-content:space-between;align-items:flex-start;padding:var(--page-margin) var(--page-margin) 0}
+  .logo{display:block;width:104px;height:auto}
+  .permit{display:flex;align-items:baseline;gap:8px;margin-top:10px}
+  .back{display:block;text-align:right;color:var(--wt-grey);text-decoration:none;border-bottom:var(--stroke-hair) solid var(--wt-grey);padding-bottom:2px;width:max-content;margin-left:auto}
+  .permit .line{display:inline-block;width:110px;border-bottom:var(--stroke-rule) solid var(--wt-grey)}
+
+  /* ---------- the grove: centred column between the vines ---------- */
+  .grove{position:relative;z-index:4;padding:36px 17.5% 24px;min-height:calc(134cqw - 170px)}
+  .hero{text-align:center}
+  .brush{position:relative;width:150px;height:46px;margin:22px auto 22px}
+  .brush img{position:absolute;left:50%;top:50%;width:46px;height:145px;transform:translate(-50%,-50%) rotate(-90deg)}
+  .lead{max-width:34em;margin:0 auto}
+
+  .quote{margin:36px auto 0;max-width:30em;text-align:center}
+  .quote .says{font-size:22px;line-height:1.35;font-weight:400;color:var(--wt-grey);text-wrap:balance}
+  .quote .more{margin-top:12px}
+  .quote .rule{width:420px;max-width:100%;margin:20px auto 6px;border-top:var(--stroke-frame) solid var(--wt-grey)}
+
+  .rule-block{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;margin:48px 0 0;padding:28px 0;
+              border-top:var(--stroke-frame) solid var(--wt-grey);border-bottom:var(--stroke-hair) solid var(--wt-grey)}
+  .stamp{width:148px;height:148px;transform:rotate(-11deg);display:block}
+  .rule-block .big{font-size:28px;line-height:1.15;font-weight:500;letter-spacing:-.01em;color:var(--wt-grey);text-wrap:balance}
+  .rule-block p + p{margin-top:10px}
+
+  /* ---------- sections ---------- */
+  section{margin-top:56px}
+  .grove section{margin-top:48px}
+  .sec-sub{margin-top:10px;max-width:46em}
+  .sec-head{margin-bottom:20px}
+
+  /* items are rules, not boxes: low ink, square */
+  .item-rule{border-top:var(--stroke-frame) solid var(--wt-grey);padding-top:14px}
+
+  /* 01 lens (stacked in the grove) */
+  .lens{display:grid;gap:22px}
+  .lens .row{display:grid;grid-template-columns:200px 1fr;gap:20px;border-top:var(--stroke-hair) solid var(--wt-grey);padding-top:14px}
+  .lens .row:first-child{border-top-width:var(--stroke-frame)}
+  .lens .from{margin-top:6px}
+
+  .field{position:relative;z-index:4;padding:8px var(--page-margin) 0}
+
+  /* 02 split */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+  .step .n{display:block;margin-bottom:6px}
+
+  /* 03 pack */
+  .pack{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 32px}
+  .pack .item{display:grid;grid-template-columns:22px 1fr;gap:14px;align-items:start;border-top:var(--stroke-hair) solid var(--wt-grey);padding-top:14px}
+  .pack .wide{grid-column:1/-1}
+  .box{width:18px;height:18px;border:var(--stroke-rule) solid var(--wt-grey);margin-top:3px}
+  .pack .q{display:block;margin-top:4px;font-weight:400;color:var(--wt-grey)}
+
+  /* 04 lanes */
+  .lanes{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .lane-head{font-size:20px;font-weight:500;color:var(--wt-grey)}
+  .lanes .label{display:block;margin:4px 0 10px}
+  .lanes ul{margin:0;padding:0;list-style:none}
+  .lanes li{padding:9px 0;border-top:var(--stroke-hair) solid var(--light-grey)}
+  .lanes li:first-child{border-top:0}
+
+  /* 05 call */
+  .call{display:grid;grid-template-columns:repeat(3,1fr);border-top:var(--stroke-frame) solid var(--wt-grey);border-bottom:var(--stroke-hair) solid var(--wt-grey)}
+  .slot{padding:18px 22px 20px;border-left:var(--stroke-hair) solid var(--wt-grey)}
+  .slot:first-child{border-left:0;padding-left:0}
+  .slot .min{display:block;margin-bottom:6px}
+
+  /* 06 swaps */
+  .swaps{display:grid;grid-template-columns:repeat(2,1fr);gap:0 32px}
+  .swap{display:grid;grid-template-columns:1fr 24px 1fr;gap:10px;align-items:center;padding:14px 0;border-top:var(--stroke-hair) solid var(--wt-grey)}
+  .swap .no{color:var(--ink-muted);text-decoration:line-through;text-decoration-color:var(--ink-muted)}
+  .swap .to{color:var(--wt-grey);font-weight:500;text-align:center}
+  .swap .yes{color:var(--wt-grey);font-weight:400}
+
+  /* 07 manager */
+  .gate{display:grid;grid-template-columns:1.2fr 1fr;gap:32px}
+  .gate ol{margin:6px 0 0;padding-left:20px}
+  .gate li{margin:6px 0}
+  .good{font-size:22px;line-height:1.35;font-weight:500;color:var(--wt-grey);margin-top:14px}
+
+  /* 08 force styles */
+  .fixed-flex{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:28px}
+  .ff{padding:16px 20px}
+  .ff.fixed{border:var(--stroke-frame) solid var(--wt-grey)}
+  .ff.flex{border:var(--stroke-hair) solid var(--wt-grey)}
+  .ff p{margin-top:6px;color:var(--wt-grey);font-weight:400}
+  .styles{display:grid;grid-template-columns:repeat(5,1fr);gap:24px}
+  .style{display:flex;flex-direction:column}
+  .stage{height:122px;display:flex;align-items:flex-end;justify-content:center;border-bottom:3px solid var(--grass-base);margin-bottom:14px}
+  .stage img{display:block;height:auto}
+  .style .role{display:block;margin:2px 0 10px}
+  .style .first .label{display:block;margin-bottom:2px}
+  .style .watch{margin-top:12px;padding-top:10px;border-top:var(--stroke-hair) solid var(--light-grey)}
+  .pairtip{margin-top:24px}
+
+  /* 09 the force */
+  .force{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+  .member{border-top:var(--stroke-frame) solid var(--wt-grey);padding-top:14px}
+  .member .who{font-size:22px;font-weight:500;color:var(--wt-grey);letter-spacing:-.005em}
+  .member .tf{display:block;margin-top:2px}
+  .sig{margin-top:30px}
+  .sig .line{border-top:var(--stroke-rule) solid var(--wt-grey);margin-bottom:6px}
+
+  /* ---------- ground line + footer ---------- */
+  .ground{position:relative;z-index:4;margin:72px var(--page-margin) 0}
+  .vision{text-align:center;max-width:36em;margin:0 auto 28px}
+  .vision .text{margin-top:10px;font-size:22px;line-height:1.35;font-weight:400;color:var(--wt-grey);text-wrap:balance}
+  .lineup{display:block;width:100%;height:auto}
+  footer{position:relative;z-index:4;text-align:center;padding:18px var(--page-margin) 40px}
+  footer .fine{margin-top:8px}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1180px){ .sheet{margin:32px 24px} }
+  @media (max-width:980px){
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .styles{grid-template-columns:repeat(3,1fr)}
+    .lanes,.force{grid-template-columns:1fr}
+  }
+  @media (max-width:860px){
+    .vines{display:none}               /* no room for margins: let the content breathe instead */
+    .grove{padding:28px 32px 8px;min-height:0}
+    .field{padding:0 32px}
+    .top{padding:32px 32px 0}
+    .ground{margin:56px 32px 0}
+    footer{padding:16px 32px 32px}
+    .gate,.call,.fixed-flex{grid-template-columns:1fr}
+    .slot{border-left:0;border-top:var(--stroke-hair) solid var(--wt-grey);padding-left:0}
+    .slot:first-child{border-top:0}
+    .lens .row{grid-template-columns:1fr;gap:4px}
+  }
+  @media (max-width:620px){
+    .sheet{margin:12px 8px}
+    h1{font-size:36px}
+    .steps,.pack,.swaps,.styles{grid-template-columns:1fr}
+    .rule-block{grid-template-columns:1fr;justify-items:start}
+    .stamp{width:120px;height:120px}
+    .permit{display:none}
+  }
+
+  /* ---------- print: white paper, no backdrop ---------- */
+  @media print{
+    @page{size:A4;margin:8mm}
+    body{background:#fff}
+    .sheet{margin:0;max-width:none}
+    section,.rule-block,.style,.member,.pack .item{break-inside:avoid}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+<main class="sheet">
+
+  <img class="vines" src="../assets/vines-green.svg" alt="" aria-hidden="true">
+
+  <header class="top">
+    <a href="../" aria-label="Wild Tame Task Force hub"><img class="logo" src="../assets/logo-wildtame-grey.svg" alt="Wild Tame"></a>
+    <div>
+      <a class="label back" href="../">← Task Force hub</a>
+      <div class="permit"><span class="label">Handover no.</span><span class="line"></span></div>
+    </div>
+  </header>
+
+  <!-- THE GROVE: centred column between the vines -->
+  <div class="grove">
+
+    <div class="hero">
+      <div class="eyebrow">Task Force · Handover playbook</div>
+      <h1>Pass the work, not the puzzle.</h1>
+      <div class="brush"><img src="../assets/brush-orange.svg" alt="" aria-hidden="true"></div>
+      <p class="lead">Every unclear handover costs someone an hour of searching and breaks the team's flow. As a Task Force manager, your job isn't only to split the work. It's to make sure <strong>every piece lands clearly in the next pair of hands</strong>, so it can take root and keep growing: PM to PM, PM to creative, creative to creative.</p>
+    </div>
+
+    <div class="quote">
+      <p class="says">Give them what you'd want to receive, if you were in their shoes.</p>
+      <p class="more">Think about the person picking up where you left off. Make sure the team is on the same page. Ask before making assumptions.</p>
+      <div class="rule"></div>
+      <span class="label">From the workshop wall · Understanding each other</span>
+    </div>
+
+    <!-- THE RULE -->
+    <div class="rule-block">
+      <svg class="stamp" viewBox="0 0 160 160" role="img" aria-label="Stamp: Confirmed, not assumed. Wild Tame 2026.">
+        <defs><path id="stamp-ring" d="M80,80 m-57,0 a57,57 0 1,1 114,0 a57,57 0 1,1 -114,0"/></defs>
+        <circle cx="80" cy="80" r="74" fill="none" stroke="#F86A48" stroke-width="3"/>
+        <circle cx="80" cy="80" r="43" fill="none" stroke="#F86A48" stroke-width="1.5"/>
+        <text fill="#F86A48" font-family="Rubik, system-ui, sans-serif" font-size="11" font-weight="500" letter-spacing="2">
+          <textPath href="#stamp-ring" textLength="352" lengthAdjust="spacing">CONFIRMED, NOT ASSUMED · WILD TAME · 2026 ·</textPath>
+        </text>
+        <!-- sprout -->
+        <path d="M80 106 C 77 96, 84 86, 80 64" fill="none" stroke="#2E7032" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="70" cy="90" rx="9" ry="4" fill="#43A047" transform="rotate(20 70 90)"/>
+        <ellipse cx="90" cy="78" rx="10" ry="4.5" fill="#6CC06F" transform="rotate(-25 90 78)"/>
+        <path d="M80 64 L 81.5 57" stroke="#F86A48" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <p class="big">A handover isn't done when you send it. It's done when they can explain it back.</p>
+        <p>Sending a link is not a handover. The receiver repeats the goal, the status and the next step in their own words. If they can't, the gap is in the handover, not in them.</p>
+      </div>
+    </div>
+
+    <!-- 01 LENS -->
+    <section>
+      <div class="sec-head">
+        <div class="eyebrow">01 · The lens</div>
+        <h2>Understanding &amp; respect</h2>
+        <p class="sec-sub">A handover is the moment our culture gets tested. Three ideas the teams wrote on the workshop wall decide whether a handover works.</p>
+      </div>
+      <div class="lens">
+        <div class="row">
+          <div><h3>Respect &amp; Understanding</h3><span class="label from">From the workshop wall</span></div>
+          <div><p><strong>No one left behind.</strong> We move at the same pace. The receiver's time is as valuable as yours, so don't make them dig for what you already know.</p></div>
+        </div>
+        <div class="row">
+          <div><h3>Communication with Care</h3><span class="label from">From the workshop wall</span></div>
+          <div><p><strong>Listen first. Assume less.</strong> Never assume what the other person knows. Say it, write it, link it, and then check that it landed. Speak honestly and kindly.</p></div>
+        </div>
+        <div class="row">
+          <div><h3>Autonomy</h3><span class="label from">From the workshop wall</span></div>
+          <div><p><strong>Take responsibility.</strong> The handover belongs to the sender until the receiver confirms it. Trust each other, and own the gap if one shows up.</p></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- THE FIELD: wide sections below the vines -->
+  <div class="field">
+
+    <!-- 02 SPLIT THE WORK -->
+    <section>
+      <div class="sec-head">
+        <div class="eyebrow">02 · Split the work</div>
+        <h2>Plant the handovers when you split the work</h2>
+        <p class="sec-sub">Don't leave them until the moment someone rolls off.</p>
+      </div>
+      <div class="steps">
+        <div class="step item-rule"><span class="label n">Step 1</span><h3>Cut into workstreams</h3><p>Break the project into pieces that can be owned end to end, such as script, shoot, edit, deck and client comms.</p></div>
+        <div class="step item-rule"><span class="label n">Step 2</span><h3>One owner, one next owner</h3><p>Every workstream gets a named owner <b>and</b> the person it passes to next. Write both names down at kickoff.</p></div>
+        <div class="step item-rule"><span class="label n">Step 3</span><h3>Put handovers in the schedule</h3><p>Each handover is a milestone with a date and 30 minutes blocked for it: write-up plus a 15-minute call.</p></div>
+        <div class="step item-rule"><span class="label n">Step 4</span><h3>Gate it</h3><p>Work doesn't change hands, and no one rolls off, until the receiver signs off. That's the Task Force rule.</p></div>
+      </div>
+    </section>
+
+    <!-- 03 PACK -->
+    <section>
+      <div class="sec-head">
+        <div class="eyebrow">03 · The Handover Pack</div>
+        <h2>7 must-haves</h2>
+        <p class="sec-sub">One page in the project folder. If any box is empty, the handover isn't ready. The line in quotes is the question the receiver should never have to ask.</p>
+      </div>
+      <div class="pack">
+        <div class="item"><div class="box"></div><div><h3>1. The why</h3><p>Client, goal, what success looks like, and the brief in one line.</p><span class="q">"What are we actually trying to do?"</span></div></div>
+        <div class="item"><div class="box"></div><div><h3>2. Status right now</h3><p>What's done, what's in progress, what hasn't started.</p><span class="q">"Where did you leave off?"</span></div></div>
+        <div class="item"><div class="box"></div><div><h3>3. Decisions &amp; why</h3><p>What was agreed, what was rejected, and who decided.</p><span class="q">"Why does it look like this?"</span></div></div>
+        <div class="item"><div class="box"></div><div><h3>4. Where everything lives</h3><p>One link hub: folder, latest file, final vs. draft naming, passwords stored safely.</p><span class="q">"Which file is the real one?"</span></div></div>
+        <div class="item"><div class="box"></div><div><h3>5. People</h3><p>Client contacts, who approves, freelancers, and the tone of each relationship.</p><span class="q">"Who do I talk to, and how?"</span></div></div>
+        <div class="item"><div class="box"></div><div><h3>6. Open questions &amp; risks</h3><p>What's unclear, what might go wrong, and what's waiting on someone else.</p><span class="q">"What could surprise me?"</span></div></div>
+        <div class="item wide"><div class="box"></div><div><h3>7. Dates &amp; the very next step</h3><p>The next deadline, the next client touchpoint, and the single first thing the receiver should do tomorrow morning.</p><span class="q">"What do I do first?"</span></div></div>
+      </div>
+    </section>
+
+    <!-- 04 LANES -->
+    <section>
+      <div class="sec-head">
+        <div class="eyebrow">04 · Three lanes</div>
+        <h2>Three lanes, three different needs</h2>
+        <p class="sec-sub">Same pack, different emphasis. Add these on top of the 7 must-haves.</p>
+      </div>
+      <div class="lanes">
+        <div class="item-rule">
+          <div class="lane-head">PM → PM</div>
+          <span class="label">Handing over the relationship</span>
+          <ul>
+            <li><b>Budget &amp; estimate:</b> what's spent, what's committed, what's left</li>
+            <li><b>Client history:</b> past feedback, sensitivities, how they like to be updated</li>
+            <li><b>Promises made:</b> anything said on a call that isn't written anywhere</li>
+            <li><b>Warm intro:</b> introduce the new PM to the client yourself</li>
+          </ul>
+        </div>
+        <div class="item-rule">
+          <div class="lane-head">PM → Creative</div>
+          <span class="label">Handing over the brief</span>
+          <ul>
+            <li><b>The brief, translated:</b> what the client means, not only what they said</li>
+            <li><b>References:</b> what's in, what's out, examples they loved or hated</li>
+            <li><b>Specs:</b> formats, ratios, duration, language, deliverable list</li>
+            <li><b>Feedback rounds:</b> how many, when, and who gives the final yes</li>
+          </ul>
+        </div>
+        <div class="item-rule">
+          <div class="lane-head">Creative → Creative</div>
+          <span class="label">Handing over the craft</span>
+          <ul>
+            <li><b>Working files:</b> project files, fonts, assets, plugins, linked media</li>
+            <li><b>Version map:</b> which version the client saw, and what changed since</li>
+            <li><b>Creative intent:</b> the idea behind the choices, so it isn't undone by accident</li>
+            <li><b>Unfinished bits:</b> known issues and notes you left in the timeline or file</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 CALL -->
+    <section>
+      <div class="sec-head">
+        <div class="eyebrow">05 · The call</div>
+        <h2>The 15-minute handover call</h2>
+        <p class="sec-sub">The written pack is half of it. The call is where we confirm, so nothing rests on assumptions.</p>
+      </div>
+      <div class="call">
+        <div class="slot"><span class="label min">0–5 min</span><h3>Sender walks through</h3><p>Go through the pack with the folder open. Show the real files rather than describing them.</p></div>
+        <div class="slot"><span class="label min">5–10 min</span><h3>Receiver explains it back</h3><p>Goal, status, next step, in their own words. The sender listens and doesn't correct until they finish.</p></div>
+        <div class="slot"><span class="label min">10–15 min</span><h3>Fix gaps, then sign off</h3><p>Add anything missing to the pack. The receiver says "I've got it." Post the sign-off in the project channel.</p></div>
+      </div>
+    </section>
+
+    <!-- 06 SWAPS -->
+    <section>
+      <div class="sec-head">
+        <div class="eyebrow">06 · Swaps</div>
+        <h2>Swap the assumption for the action</h2>
+      </div>
+      <div class="swaps">
+        <div class="swap"><span class="no">"It's in Slack somewhere."</span><span class="to">→</span><span class="yes">Link the exact message or file.</span></div>
+        <div class="swap"><span class="no">"They'll figure it out."</span><span class="to">→</span><span class="yes">Write it down. It takes you 2 minutes and saves them an hour.</span></div>
+        <div class="swap"><span class="no">"You know the client."</span><span class="to">→</span><span class="yes">Introduce them, and share the history.</span></div>
+        <div class="swap"><span class="no">"Use the latest file."</span><span class="to">→</span><span class="yes">Name it: which file, and where it is.</span></div>
+        <div class="swap"><span class="no">"Ping me if you need anything."</span><span class="to">→</span><span class="yes">Book the 15-minute call, plus a check-in 24 hours later.</span></div>
+        <div class="swap"><span class="no">"I think they got it."</span><span class="to">→</span><span class="yes">Ask them to explain it back.</span></div>
+      </div>
+    </section>
+
+    <!-- 07 MANAGER -->
+    <section>
+      <div class="sec-head">
+        <div class="eyebrow">07 · Your role</div>
+        <h2>Your role as Task Force manager</h2>
+      </div>
+      <div class="gate">
+        <div class="item-rule">
+          <h3>Hold the gate</h3>
+          <ol>
+            <li><b>At kickoff:</b> name the owner and the next owner for every workstream.</li>
+            <li><b>Before each handover:</b> check that the pack has all 7 boxes filled.</li>
+            <li><b>At the call:</b> make sure the receiver explains it back. Don't skip this step to save time.</li>
+            <li><b>After 24 hours:</b> ask the receiver one question: <i>"What did you have to search for?"</i></li>
+            <li><b>Close the loop:</b> add every answer to that question to the pack template.</li>
+          </ol>
+        </div>
+        <div class="item-rule">
+          <h3>What good looks like</h3>
+          <p>The receiver starts work the next morning without sending a single "where is…?" message.</p>
+          <p class="good">Zero search time.<br>Unbroken flow.<br>No one left behind.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 FORCE STYLE -->
+    <section>
+      <div class="sec-head">
+        <div class="eyebrow">08 · Your style</div>
+        <h2>Find your force style</h2>
+        <p class="sec-sub">Every Task Force member holds the gate in their own way. That's the point: <i>be ourselves</i>. Read the five styles, notice your first instinct when a project lands on you, and pick your main animal and your backup. Most of us are a mix.</p>
+      </div>
+      <div class="fixed-flex">
+        <div class="ff fixed"><span class="label">Fixed for everyone</span><p>The 7-item pack, the explain-back, the sign-off, the 24-hour check.</p></div>
+        <div class="ff flex"><span class="label">Yours to grow</span><p>How you run the call, how you write the pack, how you coach people through it.</p></div>
+      </div>
+      <div class="styles">
+        <div class="style">
+          <div class="stage"><img src="../assets/zebra.svg" alt="Zebra" style="width:100px"></div>
+          <h3>The Translator</h3>
+          <span class="label role">Bridges PM &amp; creative</span>
+          <p class="first"><span class="label">First instinct</span>Ask what the client really meant, and say it in the creative's language.</p>
+          <p class="watch"><b>Watch out:</b> a translation is still an assumption. Confirm it with the source.</p>
+        </div>
+        <div class="style">
+          <div class="stage"><img src="../assets/elephant.svg" alt="Elephant" style="width:110px"></div>
+          <h3>The Keeper</h3>
+          <span class="label role">Never forgets</span>
+          <p class="first"><span class="label">First instinct</span>Open the folder, tidy it, and write down every decision.</p>
+          <p class="watch"><b>Watch out:</b> a perfect document isn't a handover. Still do the explain-back.</p>
+        </div>
+        <div class="style">
+          <div class="stage"><img src="../assets/penguin.svg" alt="Penguin" style="width:44px"></div>
+          <h3>The Huddler</h3>
+          <span class="label role">Brings people together</span>
+          <p class="first"><span class="label">First instinct</span>Get everyone on a call and make the warm intros.</p>
+          <p class="watch"><b>Watch out:</b> if it only lives in conversation, it's lost. Put it in the pack.</p>
+        </div>
+        <div class="style">
+          <div class="stage"><img src="../assets/tiger.svg" alt="Tiger" style="width:110px"></div>
+          <h3>The Driver</h3>
+          <span class="label role">Owns it, moves it</span>
+          <p class="first"><span class="label">First instinct</span>Name the owners, set the dates and hold the gate firmly.</p>
+          <p class="watch"><b>Watch out:</b> speed tempts you to skip steps. The explain-back takes 5 minutes, so protect it.</p>
+        </div>
+        <div class="style">
+          <div class="stage"><img src="../assets/giraffe.svg" alt="Giraffe" style="width:80px"></div>
+          <h3>The Lookout</h3>
+          <span class="label role">Sees the whole map</span>
+          <p class="first"><span class="label">First instinct</span>Sketch the timeline and spot where work will change hands.</p>
+          <p class="watch"><b>Watch out:</b> from up high, the small details can slip. Check the files, not just the plan.</p>
+        </div>
+      </div>
+      <p class="pairtip"><b>Pair opposite styles.</b> When a Driver hands over to a Keeper, or a Lookout to a Huddler, the gaps show up fast. That's a good thing.</p>
+    </section>
+
+    <!-- 09 THE FORCE -->
+    <section>
+      <div class="sec-head">
+        <div class="eyebrow">09 · The Task Force</div>
+        <h2>Three of us, three styles, one rule</h2>
+        <p class="sec-sub">Each of us picks our own style and writes it in, because nobody should assume it for us. Ask any of us when a handover feels unclear.</p>
+      </div>
+      <div class="force">
+        <div class="member">
+          <p class="who">Mikito Houjou</p><span class="label tf">Wild Tame Task Force</span>
+          <div class="sig"><div class="line"></div><span class="label">Main style</span></div>
+          <div class="sig"><div class="line"></div><span class="label">Backup style</span></div>
+          <div class="sig"><div class="line"></div><span class="label">Ask me about</span></div>
+        </div>
+        <div class="member">
+          <p class="who">Alan Xiao</p><span class="label tf">Wild Tame Task Force</span>
+          <div class="sig"><div class="line"></div><span class="label">Main style</span></div>
+          <div class="sig"><div class="line"></div><span class="label">Backup style</span></div>
+          <div class="sig"><div class="line"></div><span class="label">Ask me about</span></div>
+        </div>
+        <div class="member">
+          <p class="who">Kaito Shannon</p><span class="label tf">Wild Tame Task Force</span>
+          <div class="sig"><div class="line"></div><span class="label">Main style</span></div>
+          <div class="sig"><div class="line"></div><span class="label">Backup style</span></div>
+          <div class="sig"><div class="line"></div><span class="label">Ask me about</span></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- GROUND LINE -->
+  <div class="ground">
+    <div class="vision">
+      <div class="eyebrow">Our vision</div>
+      <p class="text">To be the Best Place to work and the Place to go for the Best Work in the field of Creative Storytelling.</p>
+    </div>
+    <img class="lineup" src="../assets/wildtame-animals.svg" alt="The Wild Tame animals standing on the grass: zebra, elephant, penguin, tiger and giraffe">
+  </div>
+
+  <footer>
+    <div class="footer-label">Passed on with care · Valid until it blooms</div>
+    <p class="label fine">Wild Tame Task Force · Grown from the ideas our teams wrote together at the Culture Workshop, December 2026</p>
+  </footer>
+
+</main>
+</body>
+</html>
