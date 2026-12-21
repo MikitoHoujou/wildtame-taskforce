@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wild Tame Task Force — What our team really wants</title>
+<meta name="description" content="The Culture Workshop 2026 post-it wall, kept online, and everything the Wild Tame Task Force checks because of it.">
+<style>
+  /* Rubik, bundled from the Wild Tame brand kit (SIL OFL, see fonts/OFL-LICENSE.txt) */
+  @font-face{font-family:"Rubik";font-weight:300;font-style:normal;font-display:swap;src:url(fonts/rubik-latin-300-normal.woff2) format("woff2")}
+  @font-face{font-family:"Rubik";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/rubik-latin-400-normal.woff2) format("woff2")}
+  @font-face{font-family:"Rubik";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/rubik-latin-500-normal.woff2) format("woff2")}
+  @font-face{font-family:"Rubik";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/rubik-latin-600-normal.woff2) format("woff2")}
+
+  :root{
+    /* tokens.json — Wild Tame brand guidelines */
+    --wt-orange:#F86A48; --wt-orange-text:#D84F31;
+    --wt-grey:#332D2D; --ink-body:#4A4343; --ink-muted:#5E5757;
+    --light-grey:#EDEDED; --surface:#FFFFFF; --backdrop:#E9E7E4;
+    --vine-dark:#2E7032; --vine-base:#43A047; --leaf-highlight:#6CC06F; --grass-base:#317D35;
+    --stroke-frame:2px; --stroke-rule:1.5px; --stroke-hair:1px;
+    --page-margin:64px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--backdrop);color:var(--ink-body);overflow-x:hidden;font:300 16px/1.5 "Rubik",system-ui,sans-serif}
+  b,strong{font-weight:500;color:var(--wt-grey)}
+  i{font-style:normal;font-weight:400;color:var(--wt-grey)}
+  a{color:var(--wt-grey)}
+
+  .eyebrow{font-size:12px;line-height:1.3;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--wt-orange-text)}
+  .label{font-size:12px;line-height:1.3;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted)}
+  .footer-label{font-size:12px;line-height:1.3;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--vine-dark)}
+  h1{font-size:44px;line-height:1.06;font-weight:500;letter-spacing:-.015em;color:var(--wt-grey);margin:12px 0 0;text-wrap:balance}
+  h2{font-size:28px;line-height:1.15;font-weight:500;letter-spacing:-.01em;color:var(--wt-grey);margin:8px 0 0;text-wrap:balance}
+  h3{font-size:18px;line-height:1.3;font-weight:500;color:var(--wt-grey);margin:0 0 6px}
+  p{margin:0}
+
+  /* sheet: white paper, double grey frame */
+  .sheet{position:relative;container-type:inline-size;max-width:1080px;margin:48px auto;background:var(--surface);border:var(--stroke-frame) solid var(--wt-grey)}
+  .sheet:before{content:"";position:absolute;inset:6px;border:var(--stroke-hair) solid var(--wt-grey);pointer-events:none;z-index:2}
+  .vines{position:absolute;left:-4.087%;top:0;margin-top:-4.087%;width:108.17%;height:auto;pointer-events:none;z-index:3;clip-path:inset(0 0 11.7% 0)}
+
+  .top{position:relative;z-index:4;display:flex;justify-content:space-between;align-items:flex-start;padding:var(--page-margin) var(--page-margin) 0}
+  .logo{display:block;width:104px;height:auto}
+  .permit{display:flex;align-items:baseline;gap:8px;margin-top:10px}
+  .permit .line{display:inline-block;width:110px;border-bottom:var(--stroke-rule) solid var(--wt-grey)}
+
+  /* grove: centred column between the vines */
+  .grove{position:relative;z-index:4;padding:36px 17.5% 24px;min-height:calc(134cqw - 170px)}
+  .hero{text-align:center}
+  .brush{position:relative;width:150px;height:46px;margin:22px auto}
+  .brush img{position:absolute;left:50%;top:50%;width:46px;height:145px;transform:translate(-50%,-50%) rotate(-90deg)}
+  .lead{max-width:34em;margin:0 auto}
+  .lead + .lead{margin-top:12px}
+
+  .stamp-row{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;margin-top:44px;padding:24px 0;
+             border-top:var(--stroke-frame) solid var(--wt-grey);border-bottom:var(--stroke-hair) solid var(--wt-grey)}
+  .stamp{width:140px;height:140px;transform:rotate(-11deg);display:block}
+  .stamp-row .big{font-size:22px;line-height:1.35;font-weight:400;color:var(--wt-grey)}
+  .stamp-row p + p{margin-top:8px}
+
+  section{margin-top:56px}
+  .grove section{margin-top:44px}
+  .sec-head{margin-bottom:22px}
+  .sec-sub{margin-top:10px;max-width:46em}
+
+  .rows{display:grid;gap:0}
+  .rows .row{display:grid;grid-template-columns:200px 1fr;gap:20px;border-top:var(--stroke-hair) solid var(--wt-grey);padding:14px 0}
+  .rows .row:first-child{border-top-width:var(--stroke-frame)}
+  .rows .row a{font-weight:400}
+
+  .field{position:relative;z-index:4;padding:8px var(--page-margin) 0}
+
+  /* ---------- 01 the wall ---------- */
+  .wall{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-items:start}
+  .note{position:relative;border:var(--stroke-hair) solid var(--wt-grey);padding:20px 20px 18px;background:var(--surface)}
+  .note:nth-child(3n+1){transform:rotate(-.5deg)}
+  .note:nth-child(3n){transform:rotate(.6deg)}
+  .note .grp{display:block;margin-bottom:10px}
+  .note .head{font-size:24px;line-height:1.15;font-weight:500;letter-spacing:-.01em;color:var(--wt-grey);margin:0 0 12px}
+  .note ul{margin:0;padding:0 0 0 18px}
+  .note li{margin:4px 0}
+  .note ol{margin:0;padding:0 0 0 20px}
+  .note p + p, .note p + ul, .note ul + p{margin-top:10px}
+  .note .who{display:block;margin-top:14px;padding-top:10px;border-top:var(--stroke-hair) solid var(--light-grey)}
+  .stickies{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+  .sticky{border:var(--stroke-hair) dashed var(--wt-grey);padding:6px 9px;font-size:15px;line-height:1.3;color:var(--wt-grey);font-weight:400;max-width:100%}
+  .sticky small{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted);font-weight:400;margin-top:2px}
+  .unsure{color:var(--ink-muted)}
+  .note.vision{border:var(--stroke-frame) solid var(--wt-grey);outline:var(--stroke-hair) solid var(--wt-grey);outline-offset:-8px;padding:28px 26px;text-align:center;transform:none}
+  .note.vision .text{font-size:22px;line-height:1.35;font-weight:400;color:var(--wt-grey);margin-top:10px;text-wrap:balance}
+  .note.vision .side{display:block;margin-top:12px}
+  .read-note{margin-top:22px}
+
+  /* ---------- 02 what we check ---------- */
+  .checks{display:grid;grid-template-columns:repeat(2,1fr);gap:32px}
+  .check{border-top:var(--stroke-frame) solid var(--wt-grey);padding-top:14px;display:flex;flex-direction:column}
+  .check .from{display:block;margin:2px 0 10px}
+  .check ul{margin:0 0 6px;padding:0;list-style:none}
+  .check li{position:relative;padding:8px 0 8px 30px;border-top:var(--stroke-hair) solid var(--light-grey)}
+  .check li:first-child{border-top:0}
+  .check li:before{content:"";position:absolute;left:0;top:11px;width:16px;height:16px;border:var(--stroke-rule) solid var(--wt-grey)}
+  .owner{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:auto;padding-top:18px}
+  .owner .line{border-top:var(--stroke-rule) solid var(--wt-grey);margin-bottom:6px}
+  .check.featured{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+  .check.featured .go{align-self:center;justify-self:start;display:inline-block;margin-top:8px;padding:12px 18px;border:var(--stroke-frame) solid var(--wt-grey);
+                      color:var(--wt-grey);font-weight:500;text-decoration:none}
+  .check.featured .go:hover{background:var(--light-grey)}
+
+  /* ---------- 03 open questions ---------- */
+  .questions{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .question{border-top:var(--stroke-hair) solid var(--wt-grey);padding-top:14px}
+  .question .q{font-size:20px;line-height:1.35;font-weight:400;color:var(--wt-grey)}
+  .question .label{display:block;margin-top:8px}
+
+  .ground{position:relative;z-index:4;margin:72px var(--page-margin) 0}
+  .lineup{display:block;width:100%;height:auto}
+  footer{position:relative;z-index:4;text-align:center;padding:18px var(--page-margin) 40px}
+  footer .fine{margin-top:8px}
+
+  @media (max-width:1180px){ .sheet{margin:32px 24px} }
+  @media (max-width:980px){
+    .wall{grid-template-columns:repeat(2,1fr)}
+    .questions{grid-template-columns:1fr}
+  }
+  @media (max-width:860px){
+    .vines{display:none}
+    .grove{padding:28px 32px 8px;min-height:0}
+    .field{padding:0 32px}
+    .top{padding:32px 32px 0}
+    .ground{margin:56px 32px 0}
+    footer{padding:16px 32px 32px}
+    .checks,.check.featured{grid-template-columns:1fr}
+    .rows .row{grid-template-columns:1fr;gap:4px}
+  }
+  @media (max-width:620px){
+    .sheet{margin:12px 8px}
+    h1{font-size:36px}
+    .wall{grid-template-columns:1fr}
+    .note{transform:none!important}
+    .stamp-row{grid-template-columns:1fr;justify-items:start}
+    .stamp{width:116px;height:116px}
+    .permit{display:none}
+  }
+  @media print{
+    @page{size:A4;margin:8mm}
+    body{background:#fff}
+    .sheet{margin:0;max-width:none}
+    .note,.check,.question{break-inside:avoid}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+<main class="sheet">
+
+  <img class="vines" src="assets/vines-green.svg" alt="" aria-hidden="true">
+
+  <header class="top">
+    <img class="logo" src="assets/logo-wildtame-grey.svg" alt="Wild Tame">
+    <div class="permit"><span class="label">Task Force hub</span></div>
+  </header>
+
+  <!-- GROVE -->
+  <div class="grove">
+
+    <div class="hero">
+      <div class="eyebrow">Culture Workshop 2026 · Taskforce</div>
+      <h1>What our team really wants</h1>
+      <div class="brush"><img src="assets/brush-orange.svg" alt="" aria-hidden="true"></div>
+      <p class="lead">At the Culture Workshop, every group wrote down what would make Wild Tame a better place to grow. This is that wall, kept online, so we can always come back and check what the team actually asked for.</p>
+      <p class="lead">The post-its are the teams' workshop ideas, in their own words. They aren't our official Core Values: those are still taking root.</p>
+    </div>
+
+    <div class="stamp-row">
+      <svg class="stamp" viewBox="0 0 160 160" role="img" aria-label="Stamp: Approved to grow. Wild Tame 2026.">
+        <defs><path id="stamp-ring" d="M80,80 m-57,0 a57,57 0 1,1 114,0 a57,57 0 1,1 -114,0"/></defs>
+        <circle cx="80" cy="80" r="74" fill="none" stroke="#F86A48" stroke-width="3"/>
+        <circle cx="80" cy="80" r="43" fill="none" stroke="#F86A48" stroke-width="1.5"/>
+        <text fill="#F86A48" font-family="Rubik, system-ui, sans-serif" font-size="12" font-weight="500" letter-spacing="2">
+          <textPath href="#stamp-ring" textLength="352" lengthAdjust="spacing">APPROVED TO GROW · WILD TAME · 2026 ·</textPath>
+        </text>
+        <path d="M80 106 C 77 96, 84 86, 80 64" fill="none" stroke="#2E7032" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="70" cy="90" rx="9" ry="4" fill="#43A047" transform="rotate(20 70 90)"/>
+        <ellipse cx="90" cy="78" rx="10" ry="4.5" fill="#6CC06F" transform="rotate(-25 90 78)"/>
+        <path d="M80 64 L 81.5 57" stroke="#F86A48" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <p class="big">The Task Force's job is to help these ideas grow into how we actually work.</p>
+        <p>That means checking all of it, not just one part: how we talk, how we care for each other, flexibility and flow, growth, trust, and how we hand work over.</p>
+      </div>
+    </div>
+
+    <section>
+      <div class="sec-head">
+        <div class="eyebrow">How to use this hub</div>
+        <h2>Three places to look</h2>
+      </div>
+      <div class="rows">
+        <div class="row"><h3>01 · The wall</h3><p>Every group's post-it, transcribed as written. Start here when you want to know what the team asked for. <a href="#wall">Go to the wall</a></p></div>
+        <div class="row"><h3>02 · What we check</h3><p>Each need from the wall, turned into things the Task Force keeps an eye on, with an owner. <a href="#checks">Go to the checks</a></p></div>
+        <div class="row"><h3>03 · Open questions</h3><p>Questions the teams left on the wall that nobody has answered yet. <a href="#questions">Go to the questions</a></p></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <div class="eyebrow">The Task Force</div>
+        <h2>Who's looking after it</h2>
+      </div>
+      <div class="rows">
+        <div class="row"><h3>Mikito Houjou</h3><p class="label">Wild Tame Task Force</p></div>
+        <div class="row"><h3>Alan Xiao</h3><p class="label">Wild Tame Task Force</p></div>
+        <div class="row"><h3>Kaito Shannon</h3><p class="label">Wild Tame Task Force</p></div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- FIELD -->
+  <div class="field">
+
+    <!-- 01 THE WALL -->
+    <section id="wall">
+      <div class="sec-head">
+        <div class="eyebrow">01 · The wall</div>
+        <h2>Every post-it, as the teams wrote it</h2>
+        <p class="sec-sub">Laid out the way the board stood in the room, with our vision in the middle. Dashed boxes are the small sticky notes added on top.</p>
+      </div>
+
+      <div class="wall">
+
+        <!-- row 1 -->
+        <article class="note">
+          <span class="label grp">Group 5</span>
+          <p class="head">Respect &amp; Understanding</p>
+          <div class="stickies"><span class="sticky">This idea is super open</span></div>
+          <p><b>Action:</b> We move at the same pace. Between eachother, and clients, getting the idea by listening, adding ideas together to create a collective, mutual understanding. No one left behind.</p>
+          <span class="label who">Luca, Ayato, Anna-mae</span>
+        </article>
+
+        <article class="note">
+          <span class="label grp">Group 3</span>
+          <p class="head">Caring</p>
+          <div class="stickies"><span class="sticky">Caring for the individual's needs</span><span class="sticky">Caring to do the work</span></div>
+          <ul>
+            <li>Care for the co-workers, freelancers, clients &amp; work quality.</li>
+            <li>Care enough to help each other, to see, and know what's needed. Everyone's needs are different.</li>
+          </ul>
+          <span class="label who">Finch, Momoko, Mario <span class="unsure">(?)</span>, Aiden</span>
+        </article>
+
+        <article class="note">
+          <span class="label grp">Group 6</span>
+          <p class="head">Growth</p>
+          <div class="stickies"><span class="sticky">Trial and error<small>— H</small></span><span class="sticky">Do your best.<small>— P</small></span><span class="sticky">Taskforce forever<small>Your badge</small></span></div>
+          <ul>
+            <li>Seek opportunities</li>
+            <li>Don't settle</li>
+            <li>Find a way to be better than yesterday</li>
+            <li>Push through fear</li>
+          </ul>
+          <span class="label who">Joseph, Pascal, Hyewon, Mia</span>
+        </article>
+
+        <!-- row 2 -->
+        <article class="note">
+          <span class="label grp">Group 2</span>
+          <p class="head">Communication with Care!</p>
+          <p>Listen first<br>Assume less<br>Speak honestly and Kindly!</p>
+          <span class="label who">Nanako, Kaito, An, Liz</span>
+        </article>
+
+        <article class="note vision">
+          <div class="eyebrow">Our vision</div>
+          <p class="text">To be the Best Place to work and the Place to go for the Best Work in the field of Creative Storytelling</p>
+          <span class="footer-label side">Grown together · Dec 2026</span>
+        </article>
+
+        <article class="note">
+          <span class="label grp">Group 8</span>
+          <p class="head">Stay Hungry</p>
+          <div class="stickies">
+            <span class="sticky">We keep on evolving</span>
+            <span class="sticky">We can support our clients</span>
+            <span class="sticky">We keep on learning <span class="unsure">(?)</span></span>
+            <span class="sticky">We can support each other <span class="unsure">(?)</span></span>
+          </div>
+          <p>We seek out new skills (or these that are working in our industry), try it ourselves, share what we learn. This way, our team grows faster (skill-wise), and our work stays ahead as a company = HAPPY CLIENTS!</p>
+        </article>
+
+        <!-- row 3 -->
+        <article class="note">
+          <span class="label grp">Group 7</span>
+          <p class="head">Autonomy</p>
+          <ol>
+            <li>Take responsibility</li>
+            <li>Speak openly</li>
+            <li>Trust each other</li>
+            <li>Be ourselves</li>
+          </ol>
+          <span class="label who">Alan, Marco, Atha, Jeremy</span>
+        </article>
+
+        <article class="note">
+          <span class="label grp">Group 1</span>
+          <p class="head">Understanding each other</p>
+          <p><b>Handover Preperation (execution + Transition)</b><br>Once expectation are clear, think about the person picking up where you left off. Give them what you would want to recive if you were in their shoes.</p>
+          <p><b>Make sure the team is on the same page.</b></p>
+          <ul>
+            <li>Positive reinforcement ☆ &amp; keep trying.</li>
+            <li>Ask befor make assumption.</li>
+          </ul>
+        </article>
+
+        <article class="note">
+          <span class="label grp">Group 4</span>
+          <p class="head">For employees</p>
+          <p>· Flexibility</p>
+          <div class="stickies" style="margin-top:12px">
+            <span class="sticky">What can allow greater flow state?</span>
+            <span class="sticky">Should flexibility also include support emotionally?</span>
+          </div>
+          <ul>
+            <li>Treasure needs + sensitivities <span class="unsure">(?)</span></li>
+            <li>Life beyond work impacts work</li>
+            <li>Flow state is important</li>
+            <li>Passion doesn't clock in/out</li>
+          </ul>
+          <span class="label who">Mira, Hugo, Jonathan, (Ebony)</span>
+        </article>
+
+      </div>
+
+      <p class="read-note label">Transcribed from photos of the board. Words marked (?) were hard to read. If we got your handwriting wrong, tell the Task Force and we'll fix it.</p>
+    </section>
+
+    <!-- 02 WHAT WE CHECK -->
+    <section id="checks">
+      <div class="sec-head">
+        <div class="eyebrow">02 · What we check</div>
+        <h2>Everything the wall asks for, not just one part</h2>
+        <p class="sec-sub">Each area points back to the post-its it comes from. The Task Force checks all of them, and every area gets an owner and a next check date.</p>
+      </div>
+
+      <div class="checks">
+
+        <div class="check">
+          <h3>Communication</h3>
+          <span class="label from">From the wall: Group 2 · Group 7</span>
+          <ul>
+            <li>Do people feel safe to speak openly in reviews and meetings?</li>
+            <li>Do we listen first before we decide?</li>
+            <li>Is feedback honest, and given kindly?</li>
+          </ul>
+          <div class="owner"><div><div class="line"></div><span class="label">Owner</span></div><div><div class="line"></div><span class="label">Next check</span></div></div>
+        </div>
+
+        <div class="check">
+          <h3>Caring for each other</h3>
+          <span class="label from">From the wall: Group 3</span>
+          <ul>
+            <li>Are freelancers and clients part of how we care, not just staff?</li>
+            <li>Does everyone have someone who checks what they need?</li>
+            <li>Is work quality protected, even when we're busy?</li>
+          </ul>
+          <div class="owner"><div><div class="line"></div><span class="label">Owner</span></div><div><div class="line"></div><span class="label">Next check</span></div></div>
+        </div>
+
+        <div class="check">
+          <h3>Flexibility &amp; flow</h3>
+          <span class="label from">From the wall: Group 4</span>
+          <ul>
+            <li>Is there protected time for deep, focused work?</li>
+            <li>Does flexibility fit people's lives beyond work?</li>
+            <li>Are needs and sensitivities heard, not guessed?</li>
+          </ul>
+          <div class="owner"><div><div class="line"></div><span class="label">Owner</span></div><div><div class="line"></div><span class="label">Next check</span></div></div>
+        </div>
+
+        <div class="check">
+          <h3>Growth &amp; learning</h3>
+          <span class="label from">From the wall: Group 6 · Group 8</span>
+          <ul>
+            <li>Is there a regular place to share what we've learned?</li>
+            <li>Is trial and error safe, or do people fear mistakes?</li>
+            <li>Does each person have a next skill they're growing?</li>
+          </ul>
+          <div class="owner"><div><div class="line"></div><span class="label">Owner</span></div><div><div class="line"></div><span class="label">Next check</span></div></div>
+        </div>
+
+        <div class="check">
+          <h3>Respect &amp; moving together</h3>
+          <span class="label from">From the wall: Group 5</span>
+          <ul>
+            <li>Are ideas built together, rather than decided by one voice?</li>
+            <li>Is anyone being left behind on a project or a decision?</li>
+            <li>Do clients feel we understand them?</li>
+          </ul>
+          <div class="owner"><div><div class="line"></div><span class="label">Owner</span></div><div><div class="line"></div><span class="label">Next check</span></div></div>
+        </div>
+
+        <div class="check">
+          <h3>Autonomy &amp; trust</h3>
+          <span class="label from">From the wall: Group 7</span>
+          <ul>
+            <li>Does every task have a clear owner who can take responsibility?</li>
+            <li>Do people trust each other to get on with it?</li>
+            <li>Can people be themselves at work?</li>
+          </ul>
+          <div class="owner"><div><div class="line"></div><span class="label">Owner</span></div><div><div class="line"></div><span class="label">Next check</span></div></div>
+        </div>
+
+        <div class="check featured">
+          <div>
+            <h3>Handovers</h3>
+            <span class="label from">From the wall: Group 1 · Group 5</span>
+            <ul>
+              <li>Does every handover come with a written pack?</li>
+              <li>Does the receiver explain it back before work changes hands?</li>
+              <li>Did anyone have to search for something after a handover?</li>
+            </ul>
+          </div>
+          <div style="align-self:center">
+            <p>This one has its own playbook: how to split the work, the 7-item Handover Pack, the 15-minute call, and how to find your own Task Force style.</p>
+            <a class="go" href="handover/">Open the handover playbook →</a>
+            <div class="owner"><div><div class="line"></div><span class="label">Owner</span></div><div><div class="line"></div><span class="label">Next check</span></div></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 03 OPEN QUESTIONS -->
+    <section id="questions">
+      <div class="sec-head">
+        <div class="eyebrow">03 · Open questions</div>
+        <h2>What the wall is still asking</h2>
+        <p class="sec-sub">These were left on the board as questions and comments. They're not answered yet, so the Task Force keeps them in view.</p>
+      </div>
+      <div class="questions">
+        <div class="question"><p class="q">"What can allow greater flow state?"</p><span class="label">Sticky on Group 4 · For employees</span></div>
+        <div class="question"><p class="q">"Should flexibility also include support emotionally?"</p><span class="label">Sticky on Group 4 · For employees</span></div>
+        <div class="question"><p class="q">"This idea is super open"</p><span class="label">Sticky on Group 5 · Respect &amp; Understanding</span></div>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="ground">
+    <img class="lineup" src="assets/wildtame-animals.svg" alt="The Wild Tame animals standing on the grass: zebra, elephant, penguin, tiger and giraffe">
+  </div>
+
+  <footer>
+    <div class="footer-label">Together with everyone at Wild Tame · Valid until it blooms</div>
+    <p class="label fine">Wild Tame Task Force · From the Culture Workshop wall, December 2026</p>
+  </footer>
+
+</main>
+</body>
+</html>
